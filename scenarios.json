@@ -1,0 +1,20 @@
+{
+ "Bengaluru+Mumbai+Gurugram+Hyderabad": {
+  "actual": -631513.4295999999,
+  "no_free_delivery": -368265.52538513066,
+  "orders_no_free": 27305.425318151374,
+  "orders_actual": 29343.0
+ },
+ "Bengaluru+Mumbai": {
+  "actual": -102237.30339999998,
+  "no_free_delivery": 69350.32807148737,
+  "orders_no_free": 17772.973154864278,
+  "orders_actual": 19043.0
+ },
+ "Bengaluru": {
+  "actual": -17815.72279999999,
+  "no_free_delivery": 75430.20366697572,
+  "orders_no_free": 9552.380109565951,
+  "orders_actual": 10070.0
+ }
+}

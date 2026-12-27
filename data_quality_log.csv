@@ -1,0 +1,8 @@
+issue,rows_affected,rows_before,rows_after,fix
+"Timestamps in UTC (legacy_pos, suffix Z) mixed with IST (app)",102224,340249,340249,Added +5:30 to UTC rows. 17710 UTC rows would have flipped night/day if left unconverted
+"City spelling variants (Bangalore, BLR, bengaluru, Bombay, mumbai, Gurgaon, gurugram, Hyd, hyderabad)",102359,340249,340249,Mapped to 4 canonical cities; verified 100% match to stores.csv city
+"Duplicate order rows (same order_id; exact copies, or same order re-sent by app+legacy_pos with different tz/spelling)",3702,340249,336547,Kept one row per order_id (preferring app row). 3702 order_ids appeared twice
+"Test/QA orders (is_test=True, customer C_TEST_QA, gmv=Rs1)",900,336547,335647,Dropped
+"Refunds stored as negative rows (order_id + ""-R"", status REFUNDED, stamped exactly +6h after the order)",10005,335647,325642,"Moved to refunds table, linked to original order; night/day and city taken from ORIGINAL order (refund row 6h later would wrongly flip night orders to day)"
+Cancelled orders (no delivery),8661,325642,316981,Excluded: analysis is on delivered orders only
+"Negative/zero GMV, missing delivered_minutes among delivered orders",0,316981,316981,None found after the steps above
